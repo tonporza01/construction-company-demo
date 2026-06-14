@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา | เวคทรา คอนสตรัคชั่น</title>
+    <meta name="description" content="ติดต่อ บริษัท เวคทรา คอนสตรัคชั่น จำกัด เพื่อสอบถามข้อมูลก่อสร้าง ประเมินราคาฟรี เบอร์โทรศัพท์ อีเมล แผนที่ที่ตั้งสำนักงานสุขุมวิท กรุงเทพฯ">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- --- HEADER / NAVIGATION --- -->
+    <header class="solid-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" id="headerLogo">
+                <div class="logo-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                <span class="logo-text">VECTRA</span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">หน้าแรก</a>
+                <a href="about.html" class="nav-link">เกี่ยวกับเรา</a>
+                <a href="services.html" class="nav-link">บริการของเรา</a>
+                <a href="projects.html" class="nav-link">ผลงานโครงการ</a>
+                <a href="contact.html" class="nav-link">ติดต่อเรา</a>
+            </nav>
+            
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- PAGE HEADER --- -->
+    <section class="page-header">
+        <div class="container">
+            <h1>ติดต่อเรา</h1>
+            <div class="breadcrumbs">
+                <a href="index.html">หน้าแรก</a>
+                <span>/</span>
+                <span class="current">ติดต่อเรา</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CONTACT PANEL & FORM --- -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="contact-split">
+                <!-- Info Panel -->
+                <div class="contact-info-panel reveal slide-left">
+                    <h3>ข้อมูลการติดต่อ</h3>
+                    <p class="panel-desc">ท่านสามารถติดต่อสอบถามข้อมูล ปรึกษางานออกแบบ หรือขอนัดหมายเพื่อประเมินราคาหน้างานจริงผ่านช่องทางด้านล่างนี้</p>
+                    
+                    <div class="contact-info-list">
+                        <!-- Address -->
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="contact-info-text">
+                                <h4>ที่อยู่สำนักงานใหญ่</h4>
+                                <p>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="contact-info-text">
+                                <h4>เบอร์โทรศัพท์</h4>
+                                <p>02-123-4567 (สำนักงาน)<br>081-234-5678 (สายด่วนฝ่ายประเมินราคา)</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="contact-info-text">
+                                <h4>อีเมล</h4>
+                                <p>info@vectraconstruction.com<br>support@vectraconstruction.com</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Working Hours -->
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="contact-info-text">
+                                <h4>เวลาทำการ</h4>
+                                <p>วันจันทร์ - วันเสาร์: 08:00 น. - 17:00 น.<br>(ปิดทำการวันอาทิตย์และวันหยุดนักขัตฤกษ์)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Panel -->
+                <div class="contact-form-panel reveal slide-right">
+                    <span class="text-primary" style="font-family: var(--font-title); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Send Us a Message</span>
+                    <h2 style="font-family: var(--font-title); font-size: 1.85rem; margin-top: 0.5rem; margin-bottom: 2rem;">ส่งข้อมูลข้อสงสัยของคุณ</h2>
+                    
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">ชื่อ-นามสกุล *</label>
+                                <input type="text" id="name" class="form-control" placeholder="ระบุชื่อของคุณ" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">เบอร์โทรศัพท์ *</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="ระบุเบอร์โทรศัพท์" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">อีเมล *</label>
+                                <input type="email" id="email" class="form-control" placeholder="ระบุอีเมลของคุณ" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectType" class="form-label">ประเภทโครงการที่สนใจ</label>
+                                <select id="projectType" class="form-control">
+                                    <option value="residential">รับสร้างบ้าน & อาคารพักอาศัย</option>
+                                    <option value="commercial">รับสร้างอาคารพาณิชย์ & สำนักงาน</option>
+                                    <option value="renovation">งานปรับปรุง & รีโนเวท</option>
+                                    <option value="other">งานออกแบบสถาปัตยกรรม/อื่นๆ</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">รายละเอียดข้อมูลเพิ่มเติม *</label>
+                            <textarea id="message" class="form-control" placeholder="กรอกรายละเอียดความต้องการหรือหัวข้อเรื่องที่ต้องการปรึกษา..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">ส่งข้อความเพื่อติดต่อกลับ <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- GOOGLE MAPS SECTION --- -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.926135894178!2d100.56306507579754!3d13.722978586663266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29eff8b14e667%3A0xe21287c9f5383568!2sSukhumvit%20Rd%2C%20Bangkok!5e0!3m2!1sen!2sth!4v1718385000000!5m2!1sen!2sth" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Vectra Construction Office Location Map">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container">
+        <div id="successToast" class="toast">
+            <i class="fa-solid fa-circle-check text-primary" style="font-size: 1.25rem;"></i>
+            <span>ส่งข้อความสำเร็จแล้ว! เราจะติดต่อกลับโดยเร็วที่สุด</span>
+        </div>
+    </div>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1 -->
+                <div class="footer-col footer-about">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                        <span class="logo-text" style="color: var(--white);">VECTRA</span>
+                    </a>
+                    <p>บริษัท เวคทรา คอนสตรัคชั่น จำกัด ผู้นำด้านงานก่อสร้าง ออกแบบ และควบคุมงานวิศวกรรมครบวงจร มุ่งเน้นมาตรฐาน คุณภาพ และความพึงพอใจของลูกค้าเป็นอันดับหนึ่ง</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Col 2 -->
+                <div class="footer-col footer-links">
+                    <h3>ลิงก์ด่วน</h3>
+                    <ul>
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+                        <li><a href="services.html">บริการของเรา</a></li>
+                        <li><a href="projects.html">ผลงานโครงการ</a></li>
+                        <li><a href="contact.html">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Col 3 -->
+                <div class="footer-col">
+                    <h3>ติดต่อเรา</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>02-123-4567, 081-234-5678</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@vectraconstruction.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Col 4 -->
+                <div class="footer-col footer-newsletter">
+                    <h3>จดหมายข่าว</h3>
+                    <p>รับข้อมูลข่าวสาร โปรโมชั่น และข้อมูลโครงการใหม่ๆ จากเรา</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('ขอบคุณสำหรับการสมัครรับข่าวสาร'); this.reset();">
+                        <input type="email" placeholder="อีเมลของคุณ" class="newsletter-input" required aria-label="Email address for newsletter">
+                        <button type="submit" class="btn btn-primary btn-sm">สมัคร</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 บริษัท เวคทรา คอนสตรัคชั่น จำกัด. สงวนลิขสิทธิ์.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#">ข้อตกลงและเงื่อนไข</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script source -->
+    <script src="js/main.js"></script>
+</body>
+</html>
