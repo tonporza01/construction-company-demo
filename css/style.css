@@ -5,6 +5,7 @@
     --primary: #d97706; /* construction amber-gold */
     --primary-hover: #b45309;
     --primary-glow: rgba(217, 119, 6, 0.3);
+    --primary-text-dark: #c2410c; /* accessible high contrast primary text */
     --secondary: #1e293b; /* slate gray */
     --dark: #0f172a; /* deep charcoal background */
     --dark-surface: #1e293b; /* lighter dark panel */
@@ -145,7 +146,7 @@ button, input, textarea, select {
 }
 
 /* Colors */
-.text-primary { color: var(--primary); }
+.text-primary { color: var(--primary-text-dark); }
 .bg-light { background-color: var(--light); }
 .bg-dark { 
     background-color: var(--dark); 
@@ -1726,4 +1727,33 @@ footer {
     .footer-bottom-links {
         justify-content: center;
     }
+}
+
+/* --- ACCESSIBILITY & PERFORMANCE UPGRADES --- */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    z-index: 2000;
+    border-radius: var(--border-radius-md);
+    font-family: var(--font-title);
+    font-weight: 500;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    outline: 2px solid var(--white);
+}
+
+/* Dynamic error helper message */
+.error-message {
+    color: #ef4444;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-body);
 }

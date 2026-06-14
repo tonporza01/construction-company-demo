@@ -155,7 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     lightboxDesc.textContent = desc;
                     
                     lightbox.classList.add('active');
+                    lightbox.setAttribute('aria-hidden', 'false');
                     document.body.style.overflow = 'hidden'; // Stop scroll
+                    
+                    // Accessible focus management
+                    lightboxClose.focus();
                 }
             });
         });
@@ -180,8 +184,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
+    // Accessibility-aware modal close
     function closeLightbox() {
         lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = ''; // Restore scroll
     }
     
@@ -201,32 +207,30 @@ document.addEventListener('DOMContentLoaded', () => {
             
             let isValid = true;
             
-            // Reset custom focus/shadow error styling if any
-            [nameInput, emailInput, phoneInput, messageInput].forEach(input => {
-                if (input) {
-                    input.style.borderColor = '';
-                    input.style.boxShadow = '';
-                }
-            });
+            // Clear prior error styling and text
+            clearErrors();
             
-            // Simple validation
+            // Validation checks with descriptive helper messages in Thai
             if (!nameInput.value.trim()) {
-                markInvalid(nameInput);
+                showError(nameInput, "กรุณากรอกชื่อ-นามสกุลของคุณ");
                 isValid = false;
             }
             
-            if (!emailInput.value.trim() || !validateEmail(emailInput.value)) {
-                markInvalid(emailInput);
+            if (!emailInput.value.trim()) {
+                showError(emailInput, "กรุณากรอกอีเมลของคุณ");
+                isValid = false;
+            } else if (!validateEmail(emailInput.value)) {
+                showError(emailInput, "รูปแบบอีเมลไม่ถูกต้อง (เช่น name@example.com)");
                 isValid = false;
             }
             
             if (!phoneInput.value.trim()) {
-                markInvalid(phoneInput);
+                showError(phoneInput, "กรุณากรอกเบอร์โทรศัพท์ของคุณ");
                 isValid = false;
             }
             
             if (!messageInput.value.trim()) {
-                markInvalid(messageInput);
+                showError(messageInput, "กรุณากรอกรายละเอียดหัวข้อเรื่องที่ต้องการติดต่อ");
                 isValid = false;
             }
             
@@ -245,9 +249,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    function markInvalid(input) {
+    function showError(input, message) {
         input.style.borderColor = '#ef4444'; // Red border
         input.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.15)';
+        
+        // Find or create error node
+        const parent = input.parentElement;
+        let errorSpan = parent.querySelector('.error-message');
+        if (!errorSpan) {
+            errorSpan = document.createElement('span');
+            errorSpan.className = 'error-message';
+            // Set dynamic id for accessibility connection (aria-describedby)
+            const errorId = input.id + '-error';
+            errorSpan.id = errorId;
+            input.setAttribute('aria-describedby', errorId);
+            parent.appendChild(errorSpan);
+        }
+        errorSpan.textContent = message;
+    }
+    
+    function clearErrors() {
+        const errorSpans = document.querySelectorAll('.error-message');
+        errorSpans.forEach(span => span.remove());
+        
+        const inputs = [
+            document.getElementById('name'),
+            document.getElementById('email'),
+            document.getElementById('phone'),
+            document.getElementById('message')
+        ];
+        
+        inputs.forEach(input => {
+            if (input) {
+                input.style.borderColor = '';
+                input.style.boxShadow = '';
+                input.removeAttribute('aria-describedby');
+            }
+        });
     }
     
     function validateEmail(email) {
